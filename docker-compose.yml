@@ -1,0 +1,10 @@
+services:
+  wordpress-blog-agent:
+    build: .
+    container_name: wordpress-blog-agent
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./credentials:/app/credentials
+    # No ports required - background polling agent
